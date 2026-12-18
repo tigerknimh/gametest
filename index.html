@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#202c29">
+    <title>Papertrails · 纸境漫游</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="./src/lab/style.css">
+  </head>
+  <body>
+    <canvas id="atlas" aria-label="纸境漫游，点击地面行走" tabindex="0"></canvas>
+    <main id="hud" hidden>
+      <div id="tools">
+        <div id="location" class="ink">
+          <svg class="mark" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+            <circle cx="17" cy="17" r="12.6"/><path d="M17 1v6m0 20v6M1 17h6m20 0h6M8 8l2 2m14 14 2 2m0-18-2 2M10 24l-2 2"/>
+            <path d="m22 7-2 13-8 7 2-13z"/><path d="m22 7-8 7 6 6z" fill="currentColor"/>
+          </svg>
+          <span id="region">原野</span><span id="fps">— FPS</span>
+        </div>
+        <nav class="ink" aria-label="快捷操作">
+          <button id="time" title="切换昼夜  N"></button>
+          <button id="sound" title="背景音乐  M"></button>
+          <button id="map" title="旅行地图  Tab"></button>
+          <button id="tune" title="场景设置  H" aria-expanded="false" aria-controls="panel"></button>
+        </nav>
+      </div>
+      <aside id="panel" hidden aria-label="场景设置">
+        <header><span class="leaf" aria-hidden="true"></span><div><small>PAPERTRAILS &nbsp; / &nbsp; V0.1</small><h1>场景设置</h1></div><button id="close" aria-label="关闭设置" title="关闭  Esc"></button></header>
+        <div id="tabs"><button data-page="0">环境</button><button data-page="1">镜头与光影</button><button data-page="2">画质与性能</button></div>
+        <div id="pages"><section></section><section hidden></section><section hidden></section></div>
+        <footer>
+          <div id="change">调整时可以直接观察场景</div>
+          <div><button id="reset">恢复默认</button><button id="save">保存设置</button></div>
+        </footer>
+      </aside>
+      <div id="hint" class="ink">
+        <span class="keys">WASD 或点击行走　·　Shift 奔跑　·　V 换视角　·　Tab 地图　·　H 设置</span>
+        <span class="touch">轻点地面行走　·　长按持续移动</span>
+      </div>
+      <output id="toast" class="ink" aria-live="polite"></output>
+    </main>
+    <div id="cover">
+      <div class="cover-inner">
+        <svg viewBox="0 0 196 102" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M8 88Q52 68 98 92q45-24 90-4M21 88q35-12 77 7 41-19 78-7M35 89q32-4 63 10 30-13 63-10" stroke-width="1.6"/>
+          <path d="m54 74 24-31 10 10 17-25 22 31 8-9 19 24M74 49l5 2 2-3m13-4 7 1 4-7 4 3 5-1m15 17 6 2 3-4M91 52l-7 12m22-17 7 13M80 73l10-14m31 12-8-7"/>
+          <path id="fir" d="M41 76V48m0-18q-1 10-9 20l5-1-9 14 9-4-13 16 17-6 15 5-11-14 9 3-10-15 6 3z" fill="#23332f" stroke-width="1.5"/>
+          <use href="#fir" transform="translate(39 25) scale(.68)"/><use href="#fir" transform="translate(115 -7) scale(1.09)"/><use href="#fir" transform="translate(108 23) scale(.7)"/>
+          <path d="M37 58l4-6 4 6M59 20h12m-6-6v12m93-12h6m-3-3v6m-21 19h6m-3-3v6M124 5q-3 11-10 12 8 1 10 12 1-10 9-12-7-1-9-12Z"/>
+          <circle cx="79" cy="25" r=".9"/><circle cx="149" cy="13" r=".9"/><circle cx="95" cy="10" r=".8"/>
+        </svg>
+        <h2>Papertrails</h2><div class="subtitle">纸 境 漫 游</div>
+        <p id="stage" role="status">正在翻开书页…</p>
+        <a id="recover" href="?safe=1" hidden>用兼容模式重试</a>
+        <noscript>请在支持 JavaScript 和 WebGL 2 的浏览器中运行。</noscript>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
